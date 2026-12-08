@@ -1,4 +1,4 @@
-Manifold (master 529fc8db, to be replaced by the v4.0 release)
+Manifold (master a2791771, to be replaced by the v4.0 release)
 https://github.com/elalish/manifold
 Copyright The Manifold Authors.
 

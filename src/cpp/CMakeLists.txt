@@ -78,7 +78,7 @@ set(MANIFOLD_TEST OFF CACHE BOOL "" FORCE)
 set(MANIFOLD_JSBIND OFF CACHE BOOL "" FORCE)
 set(MANIFOLD_PYBIND OFF CACHE BOOL "" FORCE)
 FetchContent_Declare(manifold GIT_REPOSITORY "https://github.com/elalish/manifold"
-	GIT_TAG "529fc8db25a55f6c0aabe7d466cf572c6113767e") # master 2026-11-28, replace with the v4.0 tag
+	GIT_TAG "a279177162539876f68740ba084dc0fec17542b8") # master 2026-12-08 (4.0.0-alpha.0), replace with the v4.0 tag
 FetchContent_MakeAvailable(manifold)
 if(EMSCRIPTEN)
 	target_compile_options(manifold PRIVATE ${WEB_IFC_WASM_EXCEPTION_FLAG} -msimd128 -flto)
