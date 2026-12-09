@@ -1,21 +1,22 @@
 {
-  "sourceCommit": "fa387160f99dd7f65ab6782f786cca49aed9e285",
-  "sourceTree": "03287fcd91163492ce48943faccb65b0c0aeb35b",
+  "sourceCommit": "0506201469e0146acebd86142c371dd4bed1667d",
+  "sourceTree": "96bf4c00dd8ab0b1a5fde96b2433bc4426040257",
   "upstreamCommit": "b6cf0ce234f04d8ccac2acbe9bf5df5c9a2c36f8",
   "sourceBranch": "codex/fix-solid-classification",
-  "version": "0.0.82+structura.9",
-  "source": "PR #2370 (Manifold closed-solid Boolean path with zero-volume sheet removal) on upstream main 0.0.82, GeoKernel boolean reserve on by default",
+  "version": "0.0.82+structura.10",
+  "source": "PR #2370 (Manifold 4.0.0 closed-solid Boolean path with zero-volume sheet removal) on upstream main 0.0.82, GeoKernel boolean reserve on by default",
   "compiler": "Emscripten 4.0.23",
   "buildType": "Release",
   "buildCommands": [
     "npm ci --ignore-scripts --no-audit --no-fund",
     "rm -rf src/cpp/build_wasm dist",
-    "MAKEFLAGS=-j8 npm run build-release"
+    "MAKEFLAGS=-j10 npm run build-release"
   ],
   "forkCommits": [
     "aaea15cf3bb45b3f9b5312196ca5e1ff2c8f18e8",
     "8845b02137f4d183d319fd1831564e467e047eab",
-    "fa387160f99dd7f65ab6782f786cca49aed9e285"
+    "fa387160f99dd7f65ab6782f786cca49aed9e285",
+    "0506201469e0146acebd86142c371dd4bed1667d"
   ],
   "apiBuildDefines": {},
   "threading": "upstream automatic selection and fallback",
@@ -30,77 +31,81 @@
     "spdlog": "79524ddd08a4ec981b7fea76afd08ee05f83755d",
     "stduuid": "3afe7193facd5d674de709fccc44d5055e144d7a",
     "unordered_dense": "7c58a8b7a48e790fe72f6508eb3b46317cbba9d5",
-    "manifold": "ce50d78021d64507f89e8c9fc2c2e51018117857"
+    "manifold": "2800e3b453e4c16b4c28530d8cdaa6451d423369"
   },
+  "dependencyPatches": {},
   "validation": {
     "jestTests": 352,
     "nativeCppTests": 51,
     "modelRegressions": 30,
-    "rebuildCheck": "geometry of the four benchmark models is identical to the fa387160 benchmark build",
-    "comparedWithStructura8": {
+    "rebuildCheck": "the released files are the benchmarked build; its geometry on the four benchmark models is identical to the Manifold master a2791771 (4.0.0-alpha.0) build",
+    "comparedWithStructura9": {
       "zeroVolumeSheets": {
         "definition": "products with back-to-back faces overlapping within 0.1 mm / total sheet area",
-        "smallResidentialModel": "98 / 147.3 m2 -> 51 / 42.5 m2",
-        "schoolModel": "33 / 4.7 m2 -> 21 / 0.4 m2",
-        "stressModel": "134 / 143.4 m2 -> 88 / 126.7 m2"
+        "smallResidentialModel": "51 / 42.5 m2 -> 51 / 42.5 m2",
+        "schoolModel": "21 / 0.4 m2 -> 21 / 0.4 m2",
+        "stressModel": "88 / 126.7 m2 -> 89 / 126.6 m2"
       },
       "architecturalModel": {
         "products": 54489,
         "materialVolumeDifferences": 0,
-        "openProducts": "3070 -> 3068"
+        "openProducts": "3068 -> 3065 (4 closed, 1 opened)"
       },
       "stressModel": {
         "products": 12164,
-        "openProducts": "631 -> 631 (8 closed, 8 opened)",
-        "materialVolumeDifferences": 5
+        "openProducts": "631 -> 629",
+        "materialVolumeDifferences": 1,
+        "note": "the one volume difference is a product that was open and now closes"
       },
       "smallResidentialAndSchoolModels": "no material volume differences, no closure changes"
     },
     "geometryStreamSeconds": {
-      "stressModel": "12.1 -> 20.7",
-      "architecturalModel": "18.7 -> 18.9"
+      "method": "mean of three interleaved runs",
+      "stressModel": "20.9 -> 17.2",
+      "architecturalModel": "19.1 -> 19.4",
+      "upstreamMain7a8e9309": {
+        "stressModel": 42.9,
+        "architecturalModel": 90.3
+      }
     },
     "applicationConversions": [
       {
         "inputBytes": 179709633,
-        "outputBytes": 15871895,
-        "seconds": 34.9,
-        "structura8Seconds": 26.6
+        "outputBytes": 15931965,
+        "seconds": 31.3,
+        "structura9Seconds": 34.3
       },
       {
         "inputBytes": 643643090,
-        "outputBytes": 45342920,
-        "seconds": 58.2,
-        "structura8Seconds": 56.8
+        "outputBytes": 45746534,
+        "seconds": 53.9,
+        "structura9Seconds": 52.8
       }
     ]
   },
   "knownLimitations": [
-    "Where regrowing the operands does not remove a zero-volume sheet, the chain falls back to the legacy Boolean and the GeoKernel reserve; on the 179.7 MB stress model this leaves 8 products open that the Manifold path alone closed.",
+    "Where regrowing the operands does not remove a zero-volume sheet, the chain falls back to the legacy Boolean and the GeoKernel reserve; on the 179.7 MB stress model a few products stay open that the Manifold path alone closed.",
     "Existing automatic multithreaded browser initialization may fall back to the single-threaded runtime.",
     "Float32 output can contain collapsed microscopic triangles; closure checks do not claim universal strict two-manifold output."
   ],
   "sha256": {
     "LICENSE.md": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
-    "LICENSE.manifold.txt": "848f0363550ea77c96da07e51548848aebb6cae1ff90939dbe09a79ede43af0b",
+    "LICENSE.manifold.txt": "7bc65ad5fe713f139bc41603f71a6d8f12179dc9a88eecbad2bd3508dae03aaa",
     "README.md": "46335757949e65a4727f2da0b4c341c1ac3955db1d7824492bb4015ef879c10c",
     "ifc-schema.d.ts": "c95cd1e2ed838494ae2b12071e8e89f96c73a97a39675311b21e419ffea8b698",
     "web-ifc-api-node.d.ts": "a7ad0192d7c806d2d0b1822c3102d796b8d4e51c9bdf7b2a51222e11d012d5eb",
     "web-ifc-api.d.ts": "a7ad0192d7c806d2d0b1822c3102d796b8d4e51c9bdf7b2a51222e11d012d5eb",
     "helpers/log.d.ts": "ebce8fe80811fd1088ff016eab8b5dadde985499edd8635c034e27f8d624da91",
     "helpers/properties.d.ts": "4b88e4274b8e3f0780b16e06e746caa3a80d88599a0b3438bdfb0dd6f7f1817c",
-    "web-ifc-api-iife.js": "77c6f9ffefd5acdbcac0dd7a7fee3a75926d958b8ad6c04cadca091763fe5e7b",
-    "web-ifc-api-node.js": "9a14048115353f349c2041484055dd1ef4f2975845f67065580e3ab3252ba899",
-    "web-ifc-api.js": "e2884327c6f4f22063c11327de5c23b6e816561b42929e6b91ea52c0421acd01",
-    "web-ifc-mt.js": "656ae3469744f9ec6f87fea51e8ed4744412aa4411e48fa56a47978429c97e5b",
-    "web-ifc-mt.wasm": "83f5ca28604495958cb67636aec477fa37bd3feac0e4f5d2295746d5c0659c91",
-    "web-ifc-node.js": "94a370fc5e2ff9f89f99a79046c5b5a41bd78ecb372a013ccc6c431c75e9cc5d",
-    "web-ifc-node.wasm": "c92fd0e44d6ab7327091a865e1aa1c566e538b24d95b62e7d18df84a23fe8381",
+    "web-ifc-api-iife.js": "12a646018b84f56ea6c395b7608635b818fa0da950b6bf5c14c2f2219bee6ca8",
+    "web-ifc-api-node.js": "112b6c2b04d542de4fca6a631b83e9b333b6f629bb40831ed5559824fc8cc779",
+    "web-ifc-api.js": "ce986a9aacf48781da652b357d28efe882f3bbe26ae714bef86ed2b4d90e987c",
+    "web-ifc-mt.js": "7eaf044b7d197f5627719275f9f68e5dba799b3309c9c24712a5942b5b7ea248",
+    "web-ifc-mt.wasm": "247090a7560b5e98c4a20ff9ac03c9734384ec9abcb9d702b5c64e49e50951d1",
+    "web-ifc-node.js": "fbccd643778df03d5d531e7d27c13089e6b5787b267a83b36af00e6717c942e9",
+    "web-ifc-node.wasm": "0af7bb11a5088851e1a03bd9198614587fb6ccbca8a32f6a9a240cedd4f3af39",
     "web-ifc.js": "bb9e109a6d55d49de6aa88597341fd236517e6758dbd5c7dd55cf87e1ce69536",
-    "web-ifc.wasm": "12795c3a9197ee278851a51d60739089496bae220231133905fb08030e4422f2"
+    "web-ifc.wasm": "26c57d592b4debd5b5bc94b478bd5696f596a3a849264ba223dd1d5e77819dae"
   },
-  "relatedPullRequest": "https://github.com/ThatOpen/engine_web-ifc/pull/2370",
-  "dependencyPatches": {
-    "manifold-preserve-face-orientation.patch": "c075356bd8b821d5e439cc7051870e133105d69a262ff1f621aa0c5b08c1e7da"
-  }
+  "relatedPullRequest": "https://github.com/ThatOpen/engine_web-ifc/pull/2370"
 }
