@@ -113,7 +113,6 @@ export interface PlacedGeometry {
 export interface FlatMesh {
     geometries: Vector<PlacedGeometry>;
     expressID: number;
-    delete(): void;
 }
 /** A Body item the brep engine built (see IfcAPI.StreamAllBrepMeshes). */
 export interface BrepShell {

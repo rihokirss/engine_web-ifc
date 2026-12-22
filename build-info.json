@@ -1,10 +1,10 @@
 {
-  "sourceCommit": "0506201469e0146acebd86142c371dd4bed1667d",
-  "sourceTree": "96bf4c00dd8ab0b1a5fde96b2433bc4426040257",
-  "upstreamCommit": "b6cf0ce234f04d8ccac2acbe9bf5df5c9a2c36f8",
-  "sourceBranch": "codex/fix-solid-classification",
-  "version": "0.0.82+structura.10",
-  "source": "PR #2370 (Manifold 4.0.0 closed-solid Boolean path with zero-volume sheet removal) on upstream main 0.0.82, GeoKernel boolean reserve on by default",
+  "sourceCommit": "6c1656c5e4b976381fad8a196dc645ef6ad0d92d",
+  "sourceTree": "dafda4bcab817d65387971b6ebbd3827916d6efa",
+  "upstreamCommit": "6c1656c5e4b976381fad8a196dc645ef6ad0d92d",
+  "sourceBranch": "main (ThatOpen/engine_web-ifc)",
+  "version": "0.0.82+structura.11",
+  "source": "unmodified upstream main 0.0.82 after PR #2370 (Manifold 4.0.0 closed-solid Boolean path) was merged; GeoKernel boolean reserve on by default",
   "compiler": "Emscripten 4.0.23",
   "buildType": "Release",
   "buildCommands": [
@@ -12,76 +12,54 @@
     "rm -rf src/cpp/build_wasm dist",
     "MAKEFLAGS=-j10 npm run build-release"
   ],
-  "forkCommits": [
-    "aaea15cf3bb45b3f9b5312196ca5e1ff2c8f18e8",
-    "8845b02137f4d183d319fd1831564e467e047eab",
-    "fa387160f99dd7f65ab6782f786cca49aed9e285",
-    "0506201469e0146acebd86142c371dd4bed1667d"
-  ],
+  "forkCommits": [],
   "apiBuildDefines": {},
   "threading": "upstream automatic selection and fallback",
   "booleanReserve": "bundled GeoKernel 0.10.0, registered by Init() (upstream default); SetBooleanFallback(null) disables it",
   "dependencyRevisions": {
-    "fastfloat": "517e6b8e008341fc4ebf80cc709d8b51610a888e",
+    "fastfloat": "dd25733fc73159330a883da357632ca517e17703",
     "tinynurbs": "47115cd9b6e922b27bbc4ab01fdeac2e9ea597a4",
     "tinycpptest": "12e42c8ac6e032ce450fb3f772ebdfd1ddc6008c",
     "glm": "8d1fd52e5ab5590e2c81768ace50c72bae28f2ed",
-    "earcut": "92acda9e2ed96ff1f910cda35de444727e9da7b0",
+    "earcut": "90269656e5fddf8facd511d8bd6e77cbf2e492e7",
     "cdt": "d66c2024ea3d7f06dca22bcbea93a8d5211ef5fb",
     "spdlog": "79524ddd08a4ec981b7fea76afd08ee05f83755d",
     "stduuid": "3afe7193facd5d674de709fccc44d5055e144d7a",
-    "unordered_dense": "7c58a8b7a48e790fe72f6508eb3b46317cbba9d5",
+    "unordered_dense": "6d8ee70d02c1aed774c0070129ced6e71dfaccbd",
     "manifold": "2800e3b453e4c16b4c28530d8cdaa6451d423369"
   },
   "dependencyPatches": {},
   "validation": {
-    "jestTests": 352,
-    "nativeCppTests": 51,
+    "jestTests": 389,
+    "nativeCppTests": 55,
     "modelRegressions": 30,
-    "rebuildCheck": "the released files are the benchmarked build; its geometry on the four benchmark models is identical to the Manifold master a2791771 (4.0.0-alpha.0) build",
-    "comparedWithStructura9": {
-      "zeroVolumeSheets": {
-        "definition": "products with back-to-back faces overlapping within 0.1 mm / total sheet area",
-        "smallResidentialModel": "51 / 42.5 m2 -> 51 / 42.5 m2",
-        "schoolModel": "21 / 0.4 m2 -> 21 / 0.4 m2",
-        "stressModel": "88 / 126.7 m2 -> 89 / 126.6 m2"
+    "comparedWithStructura10": {
+      "method": "StreamAllMeshes in Node, one run per build; open = a product with naked edges after welding at 0.1 mm",
+      "stressModel": {
+        "products": 12164,
+        "openProducts": "629 -> 629 (0 closed, 0 opened)",
+        "materialVolumeDifferences": 0,
+        "geometryStreamSeconds": "17.4 -> 17.1"
       },
       "architecturalModel": {
         "products": 54489,
-        "materialVolumeDifferences": 0,
-        "openProducts": "3068 -> 3065 (4 closed, 1 opened)"
-      },
-      "stressModel": {
-        "products": 12164,
-        "openProducts": "631 -> 629",
+        "openProducts": "3065 -> 3064 (1 closed, 0 opened)",
         "materialVolumeDifferences": 1,
-        "note": "the one volume difference is a product that was open and now closes"
+        "geometryStreamSeconds": "21.8 -> 22.9"
       },
-      "smallResidentialAndSchoolModels": "no material volume differences, no closure changes"
-    },
-    "geometryStreamSeconds": {
-      "method": "mean of three interleaved runs",
-      "stressModel": "20.9 -> 17.2",
-      "architecturalModel": "19.1 -> 19.4",
-      "upstreamMain7a8e9309": {
-        "stressModel": 42.9,
-        "architecturalModel": 90.3
-      }
-    },
-    "applicationConversions": [
-      {
-        "inputBytes": 179709633,
-        "outputBytes": 15931965,
-        "seconds": 31.3,
-        "structura9Seconds": 34.3
+      "schoolModel": {
+        "products": 3086,
+        "openProducts": "211 -> 211 (0 closed, 0 opened)",
+        "materialVolumeDifferences": 0,
+        "geometryStreamSeconds": "0.7 -> 0.7"
       },
-      {
-        "inputBytes": 643643090,
-        "outputBytes": 45746534,
-        "seconds": 53.9,
-        "structura9Seconds": 52.8
+      "smallResidentialModel": {
+        "products": 1468,
+        "openProducts": "208 -> 208 (0 closed, 0 opened)",
+        "materialVolumeDifferences": 0,
+        "geometryStreamSeconds": "0.7 -> 0.7"
       }
-    ]
+    }
   },
   "knownLimitations": [
     "Where regrowing the operands does not remove a zero-volume sheet, the chain falls back to the legacy Boolean and the GeoKernel reserve; on the 179.7 MB stress model a few products stay open that the Manifold path alone closed.",
@@ -91,21 +69,21 @@
   "sha256": {
     "LICENSE.md": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
     "LICENSE.manifold.txt": "7bc65ad5fe713f139bc41603f71a6d8f12179dc9a88eecbad2bd3508dae03aaa",
-    "README.md": "46335757949e65a4727f2da0b4c341c1ac3955db1d7824492bb4015ef879c10c",
+    "README.md": "a324805ec337f1b7e1a3c38f94526647e34ff8ede685f3a3178b583254030c85",
     "ifc-schema.d.ts": "c95cd1e2ed838494ae2b12071e8e89f96c73a97a39675311b21e419ffea8b698",
-    "web-ifc-api-node.d.ts": "a7ad0192d7c806d2d0b1822c3102d796b8d4e51c9bdf7b2a51222e11d012d5eb",
-    "web-ifc-api.d.ts": "a7ad0192d7c806d2d0b1822c3102d796b8d4e51c9bdf7b2a51222e11d012d5eb",
+    "web-ifc-api-node.d.ts": "b2c1968dec246dcea9c642e46e10f6a693871e3e78328d5ba4271d6f20f73be7",
+    "web-ifc-api.d.ts": "b2c1968dec246dcea9c642e46e10f6a693871e3e78328d5ba4271d6f20f73be7",
     "helpers/log.d.ts": "ebce8fe80811fd1088ff016eab8b5dadde985499edd8635c034e27f8d624da91",
     "helpers/properties.d.ts": "4b88e4274b8e3f0780b16e06e746caa3a80d88599a0b3438bdfb0dd6f7f1817c",
-    "web-ifc-api-iife.js": "12a646018b84f56ea6c395b7608635b818fa0da950b6bf5c14c2f2219bee6ca8",
-    "web-ifc-api-node.js": "112b6c2b04d542de4fca6a631b83e9b333b6f629bb40831ed5559824fc8cc779",
-    "web-ifc-api.js": "ce986a9aacf48781da652b357d28efe882f3bbe26ae714bef86ed2b4d90e987c",
+    "web-ifc-api-iife.js": "d410892ec1ad6333a168700943219f189542c957138b39782333ac118287c115",
+    "web-ifc-api-node.js": "71801a2fe769058d861846f606d4b67ee089478aba51ad73fae3c02d1ad0648e",
+    "web-ifc-api.js": "97afc4e8145067f9a684e89ddd68601474ca6ad9c90c5b9c225ae1f8123e923f",
     "web-ifc-mt.js": "7eaf044b7d197f5627719275f9f68e5dba799b3309c9c24712a5942b5b7ea248",
-    "web-ifc-mt.wasm": "247090a7560b5e98c4a20ff9ac03c9734384ec9abcb9d702b5c64e49e50951d1",
+    "web-ifc-mt.wasm": "7854edd38e378a2ca7105581e8fa37b90a3caa06f5643958a88cd8658e8b0979",
     "web-ifc-node.js": "fbccd643778df03d5d531e7d27c13089e6b5787b267a83b36af00e6717c942e9",
-    "web-ifc-node.wasm": "0af7bb11a5088851e1a03bd9198614587fb6ccbca8a32f6a9a240cedd4f3af39",
+    "web-ifc-node.wasm": "dd40aca718ed8e48c05d33dc47a80c8b1ab326260f8283a133a4a3b2b7f71656",
     "web-ifc.js": "bb9e109a6d55d49de6aa88597341fd236517e6758dbd5c7dd55cf87e1ce69536",
-    "web-ifc.wasm": "26c57d592b4debd5b5bc94b478bd5696f596a3a849264ba223dd1d5e77819dae"
+    "web-ifc.wasm": "317c277b02c731722e937b46896b3f093d306b4d58f85a0e5d3455b38d52b160"
   },
-  "relatedPullRequest": "https://github.com/ThatOpen/engine_web-ifc/pull/2370"
+  "relatedPullRequest": "https://github.com/ThatOpen/engine_web-ifc/pull/2370 (merged 2026-12-19 as 4b73c9c0)"
 }

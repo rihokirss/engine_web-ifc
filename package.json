@@ -1,6 +1,6 @@
 {
   "name": "web-ifc",
-  "version": "0.0.82+structura.10",
+  "version": "0.0.82+structura.11",
   "description": "ifc loading on the web",
   "module": "./web-ifc-api.js",
   "main": "./web-ifc-api-node.js",
@@ -36,5 +36,5 @@
     "fs": false
   },
   "types": "./web-ifc-api.d.ts",
-  "structuraSourceCommit": "0506201469e0146acebd86142c371dd4bed1667d"
+  "structuraSourceCommit": "6c1656c5e4b976381fad8a196dc645ef6ad0d92d"
 }
